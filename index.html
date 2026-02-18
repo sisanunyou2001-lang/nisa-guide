@@ -1,0 +1,1046 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新NISA 完全図解ガイド | 仕組み・メリット・攻略法</title>
+    <!-- Tailwind CSS (Utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons (Lightweight icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        nisa: {
+                            base: '#0f766e', // Teal-700
+                            light: '#ccfbf1', // Teal-100
+                            accent: '#f59e0b', // Amber-500
+                            growth: '#3b82f6', // Blue-500
+                            tsumitate: '#10b981', // Emerald-500
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0f766e, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-appear {
+            animation: appear 1s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 bg-opacity-90 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="ph-fill ph-plant text-3xl text-nisa-base"></i>
+                <h1 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">新NISA<span
+                        class="text-nisa-base">完全図解</span></h1>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-bold text-slate-600">
+                <a href="#structure" class="hover:text-nisa-base transition">2つの投資枠</a>
+                <a href="#lifetime" class="hover:text-nisa-base transition">生涯上限</a>
+                <a href="#simulation" class="hover:text-nisa-base transition">シミュレーション</a>
+                <a href="#comparison" class="hover:text-nisa-base transition">旧制度比較</a>
+            </nav>
+            <a href="#simulation"
+                class="hidden md:inline-block bg-nisa-base text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-teal-800 transition shadow-lg shadow-teal-200">
+                シミュレーションへ
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-b from-teal-50 to-white py-16 px-4 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-4 border border-teal-200">2024年スタート・恒久化</span>
+            <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight text-slate-800">
+                投資の利益が<br class="md:hidden">
+                <span class="gradient-text">一生非課税</span>になる<br>
+                最強の制度。
+            </h2>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                通常、投資で得た利益には約20%の税金がかかりますが、<br>
+                新NISAを使えばそれが<b
+                    class="text-nisa-base underline decoration-4 decoration-yellow-300">すべて自分のもの（0%）</b>になります。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 card-shadow flex items-center gap-4">
+                    <div class="bg-red-100 p-3 rounded-full text-red-500">
+                        <i class="ph-bold ph-trend-down text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs text-slate-500 font-bold">普通の口座（特定口座）</div>
+                        <div class="text-lg font-bold text-slate-400 line-through">利益の約20%没収</div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white p-6 rounded-2xl border-2 border-nisa-base card-shadow flex items-center gap-4 relative overflow-hidden">
+                    <div
+                        class="absolute top-2 -right-8 w-24 bg-yellow-400 text-slate-800 text-[10px] font-black py-1 text-center transform rotate-45 shadow-sm">
+                        New</div>
+                    <div class="bg-teal-100 p-3 rounded-full text-nisa-base">
+                        <i class="ph-fill ph-crown text-2xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs text-teal-600 font-bold">新NISA口座</div>
+                        <div class="text-2xl font-black text-nisa-base">税金 0円</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background Decorations -->
+        <div
+            class="absolute top-10 left-10 w-32 h-32 bg-yellow-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-pulse">
+        </div>
+        <div class="absolute bottom-10 right-10 w-32 h-32 bg-teal-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-pulse"
+            style="animation-delay: 1s;"></div>
+    </section>
+
+    <!-- Main Structure Diagram -->
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-20">
+
+        <!-- 1. The Two Quotas -->
+        <section id="structure" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-slate-800 mb-3"><span class="text-nisa-base">2つの投資枠</span>を併用できる</h3>
+                <p class="text-slate-600">新NISAには役割の違う2つのポケットがあります。合計で年間360万円まで投資可能です。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative mb-16">
+                <!-- Connector Plus Icon (Desktop) -->
+                <div
+                    class="hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 bg-white rounded-full p-2 border-4 border-slate-100">
+                    <i class="ph-bold ph-plus text-3xl text-slate-400"></i>
+                </div>
+
+                <!-- Tsumitate Frame -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 card-shadow flex flex-col">
+                    <div class="bg-emerald-50 p-6 border-b border-emerald-100 text-center">
+                        <div
+                            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 mb-3">
+                            <i class="ph-fill ph-plant text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-emerald-800">つみたて投資枠</h4>
+                        <div class="text-3xl font-black text-emerald-600 mt-2">年120<span
+                                class="text-lg font-bold text-emerald-600">万円</span></div>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <p class="text-slate-600 font-bold leading-relaxed mb-4">
+                            長期・積立・分散投資に特化した枠です。金融庁が厳選した低コストな投資信託のみが対象。</p>
+
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-emerald-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">金融庁厳選の投資信託</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-emerald-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">低コスト・長期運用向き</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-emerald-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">積立購入のみ</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-emerald-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">インデックスファンド中心</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Frame -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-blue-100 card-shadow flex flex-col">
+                    <div class="bg-blue-50 p-6 border-b border-blue-100 text-center">
+                        <div
+                            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 text-blue-600 mb-3">
+                            <i class="ph-fill ph-chart-line-up text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-blue-800">成長投資枠</h4>
+                        <div class="text-3xl font-black text-blue-600 mt-2">年240<span
+                                class="text-lg font-bold text-blue-600">万円</span></div>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <p class="text-slate-600 font-bold leading-relaxed mb-4">上場株式やETFなど、幅広い商品に投資できる枠。一括購入も積立もOK。</p>
+
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">上場株式（日本・米国など）</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">ETF・REIT</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">投資信託</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-blue-500 mt-1 flex-shrink-0"></i>
+                                <span class="text-sm text-slate-700 font-bold">一括購入・積立どちらもOK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annual Limit Visual (Bar Chart) -->
+            <div class="bg-white rounded-3xl p-8 md:p-12 card-shadow text-center max-w-4xl mx-auto">
+                <h4 class="text-xl font-bold text-slate-800 mb-2">年間投資枠の合計</h4>
+                <p class="text-slate-500 text-sm mb-16">2つの枠を同時に活用できるため、年間最大360万円まで投資可能</p>
+
+                <div class="flex items-end justify-center gap-2 md:gap-6 h-72 pb-10">
+                    <!-- Tsumitate Bar -->
+                    <div class="w-24 md:w-32 flex flex-col items-center group relative h-full justify-end">
+                        <div class="w-full bg-emerald-400 rounded-t-xl shadow-lg flex items-start justify-center pt-3 transition-all duration-500 group-hover:bg-emerald-500"
+                            style="height: 33%;">
+                            <span class="text-white font-bold text-lg md:text-xl drop-shadow-sm">120<span
+                                    class="text-sm">万</span></span>
+                        </div>
+                        <div class="absolute -bottom-10 text-xs md:text-sm font-bold text-slate-700 w-full text-center">
+                            つみたて投資枠</div>
+                    </div>
+
+                    <!-- Plus -->
+                    <div class="h-full flex items-center justify-center pb-20">
+                        <i class="ph-bold ph-plus text-slate-300 text-2xl md:text-4xl"></i>
+                    </div>
+
+                    <!-- Growth Bar -->
+                    <div class="w-24 md:w-32 flex flex-col items-center group relative h-full justify-end">
+                        <div class="w-full bg-indigo-500 rounded-t-xl shadow-lg flex items-start justify-center pt-3 transition-all duration-500 group-hover:bg-indigo-600"
+                            style="height: 66%;">
+                            <span class="text-white font-bold text-lg md:text-xl drop-shadow-sm">240<span
+                                    class="text-sm">万</span></span>
+                        </div>
+                        <div class="absolute -bottom-10 text-xs md:text-sm font-bold text-slate-700 w-full text-center">
+                            成長投資枠</div>
+                    </div>
+
+                    <!-- Equal -->
+                    <div class="h-full flex items-center justify-center pb-20">
+                        <i class="ph-bold ph-equals text-slate-300 text-2xl md:text-4xl"></i>
+                    </div>
+
+                    <!-- Total Bar -->
+                    <div class="w-24 md:w-32 flex flex-col items-center group relative h-full justify-end">
+                        <div class="w-full bg-amber-400 rounded-t-xl shadow-lg flex items-start justify-center pt-3 transition-all duration-500 group-hover:bg-amber-500"
+                            style="height: 100%;">
+                            <span class="text-white font-black text-2xl md:text-3xl drop-shadow-sm">360<span
+                                    class="text-lg">万</span></span>
+                        </div>
+                        <div class="absolute -bottom-10 text-xs md:text-sm font-bold text-slate-700 w-full text-center">
+                            年間最大</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. The Lifetime Limit -->
+        <section id="lifetime"
+            class="scroll-mt-24 bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 text-center">
+            <h3 class="text-3xl font-bold text-slate-800 mb-2">生涯非課税保有限度額</h3>
+            <div class="w-16 h-1 bg-amber-400 mx-auto rounded-full mb-6"></div>
+            <p class="text-slate-500 text-sm mb-12">総枠1,800万円の内訳と使い方</p>
+
+            <div class="mb-10">
+                <div class="text-5xl md:text-6xl font-black text-amber-400 mb-3 tracking-tight">1,800万円</div>
+                <div class="text-slate-400 font-bold text-sm">生涯非課税保有限度額</div>
+            </div>
+
+            <!-- Progress Bar Visual -->
+            <div class="max-w-3xl mx-auto mb-10">
+                <div
+                    class="h-16 md:h-20 w-full bg-slate-100 rounded-full overflow-hidden flex shadow-inner border border-slate-200">
+                    <div
+                        class="h-full bg-indigo-500 w-2/3 flex flex-col items-center justify-center shadow-md relative border-r-2 border-white/20">
+                        <span class="text-white text-sm md:text-lg font-bold drop-shadow-md">成長投資枠: 最大1,200万円</span>
+                    </div>
+                    <div class="h-full bg-emerald-400 w-1/3 flex flex-col items-center justify-center">
+                        <span class="text-white text-sm md:text-lg font-bold drop-shadow-md">つみたて投資枠</span>
+                    </div>
+                </div>
+                <!-- Legend -->
+                <div
+                    class="flex flex-col md:flex-row justify-center gap-4 md:gap-8 mt-6 text-xs md:text-sm font-bold text-slate-600">
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                        <span>成長投資枠（最大1,200万円まで）</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                        <span>つみたて投資枠（残り全額使用可能）</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note Box -->
+            <div
+                class="max-w-3xl mx-auto bg-emerald-50 border-l-4 border-emerald-500 p-5 rounded-r-xl text-left inline-block shadow-sm">
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    <i class="ph-fill ph-lightbulb text-emerald-500 mr-2 text-lg align-middle"></i>
+                    <span class="font-bold text-emerald-700 align-middle">ポイント：</span>
+                    <span class="align-middle">1,800万円すべてを「つみたて投資枠」のみで埋めることも可能です。<br
+                            class="md:hidden">成長投資枠だけで埋めることはできません（最大1,200万円まで）。</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Why Invest? (Interest & Compound) -->
+        <section id="why-invest" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-nisa-base font-bold tracking-widest text-sm">THE POWER OF INVESTMENT</span>
+                <h3 class="text-3xl font-bold text-slate-800 mt-2">なぜ「貯金」だけじゃダメなの？</h3>
+                <p class="text-slate-600 mt-2">銀行に預けているだけのお金と、投資に回したお金。未来の差は歴然です。</p>
+            </div>
+
+            <!-- Comparison 1: Bank vs NISA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
+                <!-- Piggy Bank (Deposit) -->
+                <div
+                    class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 flex flex-col relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-slate-300"></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-slate-100 p-3 rounded-full text-slate-500">
+                            <i class="ph-fill ph-piggy-bank text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-lg">銀行預金のまま30年</h4>
+                            <p class="text-xs text-slate-500">金利 0.001% (大手銀行例)</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto text-center">
+                        <div class="text-sm text-slate-500 font-bold mb-1">100万円預けると...</div>
+                        <div
+                            class="text-4xl font-bold text-slate-400 group-hover:scale-105 transition flex items-baseline justify-center">
+                            <span class="text-lg mr-1 text-slate-500">+</span>300<span
+                                class="text-2xl ml-1 font-black text-slate-500">円</span>
+                        </div>
+                        <!-- Visual Area (Bank) -->
+                        <div class="mt-6 h-48 flex items-end justify-center relative">
+                            <!-- SVG Single Silver Coin -->
+                            <svg width="120" height="120" viewBox="0 0 100 100"
+                                class="drop-shadow-md opacity-80 hover:scale-110 transition-transform duration-500">
+                                <defs>
+                                    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#f1f5f9;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#cbd5e1;stop-opacity:1" />
+                                    </linearGradient>
+                                    <filter id="insetShadow">
+                                        <feOffset dx="0" dy="2" />
+                                        <feGaussianBlur stdDeviation="2" result="offset-blur" />
+                                        <feComposite operator="out" in="SourceGraphic" in2="offset-blur"
+                                            result="inverse" />
+                                        <feFlood flood-color="black" flood-opacity="0.2" result="color" />
+                                        <feComposite operator="in" in="color" in2="inverse" result="shadow" />
+                                        <feComposite operator="over" in="shadow" in2="SourceGraphic" />
+                                    </filter>
+                                </defs>
+                                <circle cx="50" cy="50" r="40" fill="url(#silverGrad)" stroke="#94a3b8"
+                                    stroke-width="2" />
+                                <circle cx="50" cy="50" r="32" fill="none" stroke="#94a3b8" stroke-width="1"
+                                    stroke-dasharray="4 2" opacity="0.5" />
+                                <text x="50" y="55" font-family="sans-serif" font-size="24" text-anchor="middle"
+                                    fill="#94a3b8" font-weight="bold">1</text>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4">ATM手数料1回分で消えてしまいます...</p>
+                    </div>
+                </div>
+
+                <!-- Investment (NISA) -->
+                <div
+                    class="bg-white rounded-3xl p-8 card-shadow border border-nisa-base flex flex-col relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-teal-400 to-teal-600"></div>
+                    <div class="absolute -right-10 -top-10 bg-yellow-400 w-32 h-32 rounded-full opacity-20 blur-2xl">
+                    </div>
+
+                    <div class="flex items-center gap-3 mb-6 relative z-10">
+                        <div class="bg-teal-50 p-3 rounded-full text-nisa-base">
+                            <i class="ph-fill ph-trend-up text-3xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-lg">NISAで30年運用</h4>
+                            <p class="text-xs text-slate-500">年利 5% (想定)</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto text-center relative z-10">
+                        <div class="text-sm text-nisa-base font-bold mb-1">100万円運用すると...</div>
+                        <div
+                            class="text-5xl font-black text-amber-500 group-hover:scale-110 transition drop-shadow-sm flex items-baseline justify-center">
+                            <span class="text-2xl mr-1 text-amber-600">+</span>332<span
+                                class="text-4xl ml-1 font-black text-amber-600">万円</span>
+                        </div>
+                        <!-- Visual Area (NISA) -->
+                        <div class="mt-6 h-48 flex items-end justify-center relative overflow-visible">
+                            <!-- SVG Gold Coin Stack -->
+                            <svg viewBox="-50 0 400 200"
+                                class="w-full h-full drop-shadow-xl overflow-visible group-hover:scale-105 transition-transform duration-700">
+                                <defs>
+                                    <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#CA8A04" />
+                                        <stop offset="20%" stop-color="#EAB308" />
+                                        <stop offset="50%" stop-color="#FEF08A" /> <!-- Shine -->
+                                        <stop offset="80%" stop-color="#EAB308" />
+                                        <stop offset="100%" stop-color="#CA8A04" />
+                                    </linearGradient>
+                                    <linearGradient id="goldTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#FEF9C3" />
+                                        <stop offset="100%" stop-color="#FACC15" />
+                                    </linearGradient>
+                                    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="5" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+
+                                <!-- Background Glow -->
+                                <circle cx="150" cy="100" r="80" fill="url(#goldTop)" filter="url(#glow)" opacity="0.3"
+                                    class="animate-pulse" />
+
+                                <!-- Stack Structure: Grouped by rows for pseudo-3D effect -->
+                                <!-- Bottom Row (Wide) -->
+                                <g transform="translate(0, 150)">
+                                    <path d="M0,20 L0,35 Q30,45 60,35 L60,20 Q30,30 0,20 Z" fill="url(#goldBody)" />
+                                    <ellipse cx="30" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M50,20 L50,35 Q80,45 110,35 L110,20 Q80,30 50,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="80" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M100,20 L100,35 Q130,45 160,35 L160,20 Q130,30 100,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="130" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M190,20 L190,35 Q220,45 250,35 L250,20 Q220,30 190,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="220" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M240,20 L240,35 Q270,45 300,35 L300,20 Q270,30 240,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="270" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+                                </g>
+
+                                <!-- Middle Row -->
+                                <g transform="translate(25, 135)">
+                                    <path d="M0,20 L0,35 Q30,45 60,35 L60,20 Q30,30 0,20 Z" fill="url(#goldBody)" />
+                                    <ellipse cx="30" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M60,20 L60,35 Q90,45 120,35 L120,20 Q90,30 60,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="90" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M150,20 L150,35 Q180,45 210,35 L210,20 Q180,30 150,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="180" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M200,20 L200,35 Q230,45 260,35 L260,20 Q230,30 200,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="230" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+                                </g>
+
+                                <!-- Third Row -->
+                                <g transform="translate(60, 120)">
+                                    <path d="M10,20 L10,35 Q40,45 70,35 L70,20 Q40,30 10,20 Z" fill="url(#goldBody)" />
+                                    <ellipse cx="40" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M70,20 L70,35 Q100,45 130,35 L130,20 Q100,30 70,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="100" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M130,20 L130,35 Q160,45 190,35 L190,20 Q160,30 130,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="160" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+                                </g>
+
+                                <!-- Fourth Row -->
+                                <g transform="translate(100, 105)">
+                                    <path d="M30,20 L30,35 Q60,45 90,35 L90,20 Q60,30 30,20 Z" fill="url(#goldBody)" />
+                                    <ellipse cx="60" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+
+                                    <path d="M80,20 L80,35 Q110,45 140,35 L140,20 Q110,30 80,20 Z"
+                                        fill="url(#goldBody)" />
+                                    <ellipse cx="110" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+                                </g>
+
+                                <!-- Top Coin -->
+                                <g transform="translate(145, 90)">
+                                    <path d="M15,20 L15,35 Q45,45 75,35 L75,20 Q45,30 15,20 Z" fill="url(#goldBody)" />
+                                    <ellipse cx="45" cy="20" rx="30" ry="10" fill="url(#goldTop)" stroke="#B45309"
+                                        stroke-width="0.5" />
+                                </g>
+
+                                <!-- Sparkles (SVG based) -->
+                                <g fill="#FEF08A">
+                                    <path d="M250,50 L255,65 L270,70 L255,75 L250,90 L245,75 L230,70 L245,65 Z"
+                                        class="animate-ping"
+                                        style="animation-duration: 2s; transform-origin: 250px 70px;" />
+                                    <path d="M50,80 L53,90 L63,93 L53,96 L50,106 L47,96 L37,93 L47,90 Z"
+                                        class="animate-bounce" style="animation-duration: 3s;" />
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-emerald-600 font-bold mt-4">資産が約4.3倍に成長！</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison 2: Simple vs Compound -->
+            <div
+                class="bg-white rounded-3xl p-8 md:p-12 card-shadow border border-slate-100 text-center relative overflow-hidden">
+                <div class="max-w-4xl mx-auto relative z-10">
+                    <span
+                        class="bg-amber-100 text-amber-600 text-xs font-bold px-3 py-1 rounded-full mb-4 inline-block">アインシュタインも絶賛</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-8">時間が経つにつれ<span
+                            class="text-nisa-base">複利効果</span>が際立つ</h3>
+
+                    <!-- Graph Chart -->
+                    <div class="relative w-full max-w-2xl mx-auto aspect-[16/9]">
+                        <!-- Legend -->
+                        <div class="flex justify-center gap-8 mb-6 text-sm font-bold">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-4 bg-cyan-100 border-b-2 border-cyan-500 rounded-sm"></span>
+                                <span class="text-slate-600">単利の場合</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-4 bg-orange-100 border-b-2 border-orange-500 rounded-sm"></span>
+                                <span class="text-slate-600">複利の場合</span>
+                            </div>
+                        </div>
+
+                        <!-- SVG Graph -->
+                        <svg viewBox="0 0 600 350" class="w-full h-full overflow-visible font-sans animate-appear">
+                            <defs>
+                                <pattern id="grid" width="600" height="50" patternUnits="userSpaceOnUse">
+                                    <line x1="60" y1="0" x2="600" y2="0" stroke="#e2e8f0" stroke-width="1"
+                                        stroke-dasharray="2 2" />
+                                </pattern>
+                                <!-- Gradients -->
+                                <linearGradient id="simpleFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.2" />
+                                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.05" />
+                                </linearGradient>
+                                <linearGradient id="compoundFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#f97316" stop-opacity="0.3" />
+                                    <stop offset="100%" stop-color="#f97316" stop-opacity="0.05" />
+                                </linearGradient>
+                                <!-- Markers -->
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5"
+                                    orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#f97316" />
+                                </marker>
+                            </defs>
+
+                            <!-- Grid and Axis Labels (Unchanged) -->
+                            <rect x="0" y="0" width="600" height="300" fill="url(#grid)" />
+
+                            <text x="50" y="300" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">1,000,000</text>
+                            <text x="50" y="250" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">2,000,000</text>
+                            <text x="50" y="200" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">3,000,000</text>
+                            <text x="50" y="150" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">4,000,000</text>
+                            <text x="50" y="100" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">5,000,000</text>
+                            <text x="50" y="50" text-anchor="end" font-size="12" fill="#94a3b8"
+                                dominant-baseline="middle">6,000,000</text>
+                            <text x="40" y="30" text-anchor="end" font-size="12" fill="#94a3b8">(円)</text>
+
+                            <line x1="60" y1="300" x2="600" y2="300" stroke="#cbd5e1" stroke-width="1" />
+                            <g font-size="12" fill="#64748b" text-anchor="middle" transform="translate(60, 320)">
+                                <text x="0">0</text>
+                                <text x="90">5</text>
+                                <text x="180">10</text>
+                                <text x="270">15</text>
+                                <text x="360">20</text>
+                                <text x="450">25</text>
+                                <text x="540">30</text>
+                                <text x="580">(年後)</text>
+                            </g>
+
+                            <!-- Simple Interest Area (Blue) -->
+                            <path d="M 60 300 L 600 210 L 600 300 Z" fill="url(#simpleFill)" />
+                            <path d="M 60 300 L 600 210" fill="none" stroke="#06b6d4" stroke-width="3"
+                                stroke-linecap="round" stroke-dasharray="4 4" />
+
+                            <!-- Compound Difference Area (Orange - The Gap) -->
+                            <!-- Path goes along Compound curve, then down to Simple end, then back along Simple line inverted? 
+                                 Easier to just fill Compound area fully on top? No, we want the gap.
+                                 Path: Start 60,300 -> Q Curve -> 600,60 -> L 600,210 -> L 600 210 ... wait.
+                                 Let's define the shape: 60,300 (Start) -> Curve to 600,60 (Top Right) -> Line to 600,210 (Simple End) -> Line back to 60,300 (Start along simple line)
+                                 Simple line is y = -0.166x + 310 (approx). 
+                                 Actually simpler: Draw Compound Area fully (down to baseline), then Draw Simple Area (fully) on top? 
+                                 No, that hides the compound fill.
+                                 
+                                 Let's just use semi-transparent fills.
+                                 Compound Area: 60,300 -> Curve -> 600,60 -> 600,300 -> Z
+                                 Simple Area: 60,300 -> Line -> 600,210 -> 600,300 -> Z
+                            -->
+                            <path d="M 60 300 Q 300 280 600 60 L 600 300 Z" fill="url(#compoundFill)" />
+
+                            <!-- Compound Line (Orange) -->
+                            <path d="M 60 300 Q 300 280 600 60" fill="none" stroke="#f97316" stroke-width="4"
+                                stroke-linecap="round" />
+
+                            <!-- Annotations -->
+                            <!-- Difference Arrow -->
+                            <path d="M 580 200 L 580 70" stroke="#f97316" stroke-width="2" marker-end="url(#arrowhead)"
+                                stroke-dasharray="4 2" />
+                            <path d="M 580 70 L 580 200" stroke="#f97316" stroke-width="2" marker-end="url(#arrowhead)"
+                                stroke-dasharray="4 2" />
+
+                            <!-- Label Box -->
+                            <rect x="360" y="100" width="160" height="60" rx="8" fill="white" stroke="#f97316"
+                                stroke-width="1" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.1))" />
+                            <text x="440" y="125" text-anchor="middle" font-size="13" font-weight="bold"
+                                fill="#f97316">雪だるま式に増える！</text>
+                            <text x="440" y="145" text-anchor="middle" font-size="11" fill="#64748b">利益が再投資されて加速</text>
+
+                            <!-- Connecting Line -->
+                            <line x1="520" y1="130" x2="560" y2="100" stroke="#f97316" stroke-width="1" />
+
+                            <!-- Dots -->
+                            <circle cx="600" cy="210" r="5" fill="#06b6d4" stroke="white" stroke-width="2" />
+                            <circle cx="600" cy="60" r="6" fill="#f97316" stroke="white" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <div class="mt-8 text-slate-500 text-sm">
+                        <p>※イメージ図です。実際の運用成果を保証するものではありません。</p>
+                        <p class="mt-2">時間が経てば経つほど、緑の線（複利）と青の線（単利）の差が大きく開いていくのがわかります。<br>これが<span
+                                class="font-bold text-nisa-base">「時間を味方につける」</span>ということです。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Simulation Calculator -->
+        <section id="simulation" class="scroll-mt-24">
+            <div class="text-center mb-8">
+                <span class="text-nisa-base font-bold tracking-widest text-sm">COMPOUND INTEREST</span>
+                <h3 class="text-3xl font-bold text-slate-800">複利の力をシミュレーション</h3>
+                <p class="text-slate-500 mt-2">新NISAを使わなかった場合（課税）との差もチェック！</p>
+            </div>
+
+            <div class="bg-white rounded-3xl card-shadow overflow-hidden max-w-4xl mx-auto border border-slate-200">
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- Inputs -->
+                    <div class="p-6 bg-slate-50 border-r border-slate-200 space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">毎月の積立額</label>
+                            <div class="relative">
+                                <input type="number" id="monthlyAmount" value="5"
+                                    class="w-full pl-4 pr-10 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-bold text-lg"
+                                    oninput="calculate()">
+                                <span class="absolute right-4 top-3.5 text-slate-400 font-bold text-sm">万円</span>
+                            </div>
+                            <input type="range" min="0.5" max="30" step="0.5" value="5"
+                                class="w-full mt-2 accent-teal-600" oninput="syncInput(this.value, 'monthlyAmount')">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">積立期間</label>
+                            <div class="relative">
+                                <input type="number" id="years" value="20"
+                                    class="w-full pl-4 pr-10 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-bold text-lg"
+                                    oninput="calculate()">
+                                <span class="absolute right-4 top-3.5 text-slate-400 font-bold text-sm">年</span>
+                            </div>
+                            <input type="range" min="1" max="50" step="1" value="20" class="w-full mt-2 accent-teal-600"
+                                oninput="syncInput(this.value, 'years')">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">想定年利（リターン）</label>
+                            <div class="relative">
+                                <input type="number" id="rate" value="5"
+                                    class="w-full pl-4 pr-10 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 font-bold text-lg"
+                                    oninput="calculate()">
+                                <span class="absolute right-4 top-3.5 text-slate-400 font-bold text-sm">%</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">※全世界株式の平均は年5~7%程度と言われています</p>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="col-span-2 p-8 flex flex-col justify-center">
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="text-center p-4 bg-slate-50 rounded-xl">
+                                <div class="text-xs text-slate-500 mb-1">元本（自分が払うお金）</div>
+                                <div class="text-xl font-bold text-slate-700" id="displayPrincipal">¥0</div>
+                            </div>
+                            <div class="text-center p-4 bg-yellow-50 rounded-xl border border-yellow-100">
+                                <div class="text-xs text-yellow-700 mb-1">最終運用益</div>
+                                <div class="text-xl font-black text-yellow-600" id="displayProfit">¥0</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-6">
+                            <div class="text-sm text-slate-500 mb-1">最終積立金額</div>
+                            <div class="text-5xl font-black text-nisa-base tracking-tighter" id="displayTotal">¥0</div>
+                        </div>
+
+                        <!-- Bar Chart Visual -->
+                        <div
+                            class="relative h-16 w-full bg-slate-100 rounded-full overflow-hidden flex items-center mb-4">
+                            <!-- Principal Bar -->
+                            <div id="barPrincipal"
+                                class="h-full bg-slate-400 flex items-center justify-center text-white text-xs font-bold transition-all duration-500"
+                                style="width: 50%">元本</div>
+                            <!-- Profit Bar -->
+                            <div id="barProfit"
+                                class="h-full bg-yellow-400 flex items-center justify-center text-yellow-900 text-xs font-bold transition-all duration-500"
+                                style="width: 50%">利益</div>
+                        </div>
+
+                        <!-- Tax Comparison -->
+                        <div class="bg-red-50 rounded-lg p-4 flex items-center justify-between border border-red-100">
+                            <div class="flex items-center gap-2">
+                                <i class="ph-fill ph-money text-red-400 text-xl"></i>
+                                <span class="text-sm text-red-800 font-bold">もしNISAを使わなかったら...</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-red-500 block">税金(約20%)で引かれる額</span>
+                                <span class="text-lg font-bold text-red-600" id="displayTax">-¥0</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 text-center mt-4">※
+                            シミュレーション結果は概算であり、将来の運用成果を保証するものではありません。手数料等は考慮していません。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [New] Comparison Table -->
+        <section id="comparison" class="scroll-mt-24">
+            <h3 class="text-3xl font-bold text-center text-slate-800 mb-10">新旧NISA比較</h3>
+            <div class="overflow-x-auto rounded-xl card-shadow border border-slate-200">
+                <table class="w-full text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-sm uppercase tracking-wider">
+                            <th class="p-4 border-b">比較項目</th>
+                            <th class="p-4 border-b text-slate-400">旧NISA (~2023)</th>
+                            <th class="p-4 border-b text-nisa-base font-bold bg-teal-50">新NISA (2024~)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm md:text-base">
+                        <tr>
+                            <td class="p-4 font-bold text-slate-700">非課税期間</td>
+                            <td class="p-4 text-slate-500">5年 or 20年</td>
+                            <td class="p-4 text-nisa-base font-bold bg-teal-50">無期限（恒久化）</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-700">生涯投資枠</td>
+                            <td class="p-4 text-slate-500">600万 or 800万</td>
+                            <td class="p-4 text-nisa-base font-bold bg-teal-50">1,800万円</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-700">年間投資枠</td>
+                            <td class="p-4 text-slate-500">120万 or 40万</td>
+                            <td class="p-4 text-nisa-base font-bold bg-teal-50">最大360万円</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-700">枠の併用</td>
+                            <td class="p-4 text-slate-500">不可（選択制）</td>
+                            <td class="p-4 text-nisa-base font-bold bg-teal-50">可能（2つの枠）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- [New] Strategies -->
+        <section id="strategies" class="scroll-mt-24">
+            <h3 class="text-3xl font-bold text-center text-slate-800 mb-10">おすすめ活用戦略</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Beginner -->
+                <div class="bg-white p-6 rounded-2xl border border-emerald-100 card-shadow hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-emerald-100 text-emerald-600 p-2 rounded-lg">
+                            <i class="ph-fill ph-plant text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">初心者向け：王道プラン</h4>
+                            <span class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded">つみたて投資枠のみ</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        「つみたて投資枠」のみでOK。全世界株式（オルカン）やS&P500のインデックスファンドを毎月定額積み立て。手間いらずで最も理にかなった戦略です。</p>
+                </div>
+                <!-- Intermediate -->
+                <div class="bg-white p-6 rounded-2xl border border-blue-100 card-shadow hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-blue-100 text-blue-600 p-2 rounded-lg">
+                            <i class="ph-fill ph-trend-up text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800">中級者向け：コア・サテライト</h4>
+                            <span class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded">成長投資枠を活用</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        資産の8割（コア）をつみたて投資で守り、残り2割（サテライト）を成長投資枠で個別株や高配当株に投資してリターンを狙う戦略です。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Merits & Demerits -->
+        <section>
+            <h3 class="text-3xl font-bold text-center text-slate-800 mb-10">メリットと注意点</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Merits -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-teal-700 flex items-center gap-2 text-xl"><i
+                            class="ph-fill ph-thumbs-up"></i> メリット</h4>
+
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-teal-500 shadow-sm">
+                        <h5 class="font-bold text-slate-800">非課税期間が無期限</h5>
+                        <p class="text-sm text-slate-600 mt-1">いつでも売れるし、何十年持ってもOK。老後までじっくり育てられます。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-teal-500 shadow-sm">
+                        <h5 class="font-bold text-slate-800">枠の再利用が可能</h5>
+                        <p class="text-sm text-slate-600 mt-1">「教育費で一部売りたい」という時も、売却すれば翌年その分の枠が戻るので安心。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-teal-500 shadow-sm">
+                        <h5 class="font-bold text-slate-800">2つの枠を併用できる</h5>
+                        <p class="text-sm text-slate-600 mt-1">「基本はつみたて、ボーナスで個別株」といった柔軟な使い方が可能。</p>
+                    </div>
+                </div>
+
+                <!-- Demerits -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-red-600 flex items-center gap-2 text-xl"><i
+                            class="ph-fill ph-warning-circle"></i> 注意点（デメリット）</h4>
+
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-red-400 shadow-sm">
+                        <h5 class="font-bold text-slate-800">損益通算ができない</h5>
+                        <p class="text-sm text-slate-600 mt-1">NISAで損が出ても、他の課税口座（特定口座）の利益と相殺して節税することはできません。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-red-400 shadow-sm">
+                        <h5 class="font-bold text-slate-800">スイッチング（入れ替え）不可</h5>
+                        <p class="text-sm text-slate-600 mt-1">
+                            保有している商品を、枠の中で別の商品に直接交換することはできません。一度売却して買い直す必要があります（枠を消費します）。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-red-400 shadow-sm">
+                        <h5 class="font-bold text-slate-800">元本割れのリスク</h5>
+                        <p class="text-sm text-slate-600 mt-1">税金がお得になる制度ですが、投資自体にはリスクがあります。資産が減る可能性も理解しておきましょう。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. How to Start Steps -->
+        <section class="bg-slate-800 text-white rounded-3xl p-8 md:p-12">
+            <h3 class="text-3xl font-bold text-center mb-10">新NISAの始め方 3ステップ</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-slate-700 relative z-10">
+                        1</div>
+                    <h4 class="text-xl font-bold mb-2">証券口座を開設</h4>
+                    <p class="text-slate-300 text-sm">ネット証券（SBI証券や楽天証券など）が手数料が安く、ポイントも貯まるのでおすすめ。</p>
+                    <!-- Connector line -->
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-1 bg-slate-600 -z-0"></div>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-slate-700 relative z-10">
+                        2</div>
+                    <h4 class="text-xl font-bold mb-2">商品を選ぶ</h4>
+                    <p class="text-slate-300 text-sm">「つみたて投資枠」で「全世界株式（オール・カントリー）」や「S&P500」などの低コストな投信を選ぶのが王道。</p>
+                    <!-- Connector line -->
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-1 bg-slate-600 -z-0"></div>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 border-4 border-slate-700 relative z-10">
+                        3</div>
+                    <h4 class="text-xl font-bold mb-2">積立設定をする</h4>
+                    <p class="text-slate-300 text-sm">毎月の金額を設定して、クレジットカード決済や銀行引落を設定すれば、あとは自動で貯まります！</p>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <div class="inline-block bg-yellow-500 text-yellow-900 px-6 py-3 rounded-full font-bold animate-pulse">
+                    早めに始めるほど「複利効果」で有利になります！
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white py-10 border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm mb-2">本シミュレーションおよび解説は情報の提供を目的としており、投資の勧誘を目的とするものではありません。</p>
+            <p class="font-bold text-slate-800">© 2024 新NISA 完全図解ガイド</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Formatter for currency
+        const formatter = new Intl.NumberFormat('ja-JP', {
+            style: 'currency',
+            currency: 'JPY',
+            maximumFractionDigits: 0
+        });
+
+        function syncInput(val, id) {
+            document.getElementById(id).value = val;
+            calculate();
+        }
+
+        function calculate() {
+            // Get inputs
+            const monthlyAmount = parseFloat(document.getElementById('monthlyAmount').value) * 10000;
+            const years = parseFloat(document.getElementById('years').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+
+            if (isNaN(monthlyAmount) || isNaN(years) || isNaN(rate)) return;
+
+            // Monthly rate
+            const months = years * 12;
+            const monthlyRate = rate / 12;
+
+            // Future Value Calculation (Annuity Formula)
+            // FV = P * { (1 + r)^n - 1 } / r
+            let futureValue = 0;
+            if (rate === 0) {
+                futureValue = monthlyAmount * months;
+            } else {
+                futureValue = monthlyAmount * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+            }
+
+            const principal = monthlyAmount * months;
+            const profit = futureValue - principal;
+            const tax = profit * 0.20315; // Approx 20% tax
+
+            // Update DOM
+            document.getElementById('displayPrincipal').innerText = formatter.format(principal);
+            const profitEl = document.getElementById('displayProfit');
+            profitEl.innerText = '+' + formatter.format(profit);
+            document.getElementById('displayTotal').innerText = formatter.format(futureValue);
+            document.getElementById('displayTax').innerText = '-' + formatter.format(tax);
+
+            // Update Graph Bars Width
+            // Adjust calculations to handle 0 appropriately
+            let totalWidth = principal + profit;
+            if (totalWidth <= 0) totalWidth = 1;
+
+            const principalPercent = Math.max(0, (principal / totalWidth) * 100);
+            const profitPercent = Math.max(0, (profit / totalWidth) * 100);
+
+            const pBar = document.getElementById('barPrincipal');
+            const proBar = document.getElementById('barProfit');
+
+            pBar.style.width = principalPercent + '%';
+            pBar.innerText = `元本 ${Math.round(principalPercent)}%`;
+
+            proBar.style.width = profitPercent + '%';
+            // If profit is very small, hide text or show simple
+            if (profitPercent < 15) {
+                proBar.innerText = '';
+            } else {
+                proBar.innerText = `利益 ${Math.round(profitPercent)}%`;
+            }
+        }
+
+        // Initialize
+        calculate();
+    </script>
+</body>
+
+</html>
